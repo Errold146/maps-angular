@@ -1,0 +1,28 @@
+<section class="container mx-auto mt-5">
+    <h2 class="text-2xl font-bold mb-2">Casas</h2>
+    <h3 class="text-xl text-gray-500 mb-2">{{3}} casas dispodibles</h3>
+</section>
+
+<section class="container mx-auto mt-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">
+    @for (house of houses(); track house.id; let i = $index) {
+        <!-- Card -->
+        <div class="card bg-gray-700 shadow-lg w-full max-w-sm mx-auto rounded-t-md overflow-hidden">
+            <mini-map [lngLat]="house.lngLat" [zoom]="16" />
+            <div class="card-body">
+                <h2 class="card-title">
+                    {{ house.name }}
+                    @if (i === 1 || i === 2) {
+                        <div class="badge badge-accent">Nueva</div>
+                    }
+                </h2>
+                <p>{{ house.description }}</p>
+                <div class="card-actions justify-end">
+                    @for (tag of house.tags; track $index) {
+                        <div class="badge badge-outline badge-accent">{{tag}}</div>
+                    }
+                </div>
+            </div>
+        </div>
+        <!-- Card -->
+    }
+</section>
